@@ -1,0 +1,90 @@
+apply plugin: 'com.android.application'
+
+// Pomoc Rolas build-time configuration (environment variable or -P property)
+def rolasValue = { String name, String dflt ->
+    def v = System.getenv(name)
+    if (v == null || v.isEmpty()) v = project.findProperty(name)
+    return (v == null || v.toString().isEmpty()) ? dflt : v.toString()
+}
+def javaString = { String v -> '"' + v.replace('\\', '\\\\').replace('"', '\\"') + '"' }
+
+android {
+    compileSdkVersion compileApi
+
+    defaultConfig {
+        // package name must contain "vnc" (bVNC selects the protocol from it)
+        applicationId "pl.rolas.pomoc.vncviewer"
+        versionCode 1001
+        versionName "1.0.0"
+        targetSdkVersion targetApi
+        // Pomoc Rolas: production values come from GitHub Actions secrets (same names as the
+        // Windows client). Nothing secret is stored in the repository.
+        buildConfigField "String", "ROLAS_REPEATER_HOST", javaString(rolasValue('ROLAS_REPEATER_HOST', ''))
+        buildConfigField "int", "ROLAS_REPEATER_VIEWER_PORT", rolasValue('ROLAS_REPEATER_VIEWER_PORT', '5901')
+        buildConfigField "String", "ROLAS_ACCESS_PASSWORD", javaString(rolasValue('ROLAS_ACCESS_PASSWORD', ''))
+        minSdkVersion project.getProperties().get("SDK_VERSION")
+        multiDexEnabled true
+        manifestPlaceholders = [
+                custom_vnc_app_name: project.getProperties().get("CUSTOM_VNC_APP_NAME"),
+                custom_vnc_app_icon: project.getProperties().get("CUSTOM_VNC_APP_ICON")
+        ]
+    }
+
+    splits {
+        abi {
+            enable true
+            reset()
+            include 'armeabi-v7a', 'arm64-v8a', 'x86', 'x86_64'
+            universalApk true
+        }
+    }
+
+    buildFeatures {
+        buildConfig true
+    }
+
+    signingConfigs {
+        release {
+            if (System.getenv('ROLAS_KEYSTORE_FILE')) {
+                storeFile file(System.getenv('ROLAS_KEYSTORE_FILE'))
+                storePassword System.getenv('ROLAS_KEYSTORE_PASSWORD')
+                keyAlias System.getenv('ROLAS_KEY_ALIAS')
+                keyPassword System.getenv('ROLAS_KEY_PASSWORD')
+            }
+        }
+    }
+
+    buildTypes {
+        release {
+            // Rolas key when provided, otherwise the debug key so the APK is installable
+            signingConfig System.getenv('ROLAS_KEYSTORE_FILE') ? signingConfigs.release : signingConfigs.debug
+            minifyEnabled false
+            proguardFiles getDefaultProguardFile('proguard-android-optimize.txt'), 'proguard-rules.txt'
+        }
+    }
+
+    packaging {
+        resources {
+            excludes += ['META-INF/versions/9/OSGI-INF/MANIFEST.MF']
+        }
+    }
+
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_21
+        targetCompatibility JavaVersion.VERSION_21
+    }
+
+    namespace 'com.iiordanov.' + project.getProperties().get("CUSTOM_VNC_APP_NAMESPACE", "CUSTOM_VNC_APP_PACKAGE_NAME")
+    lint {
+        disable 'Instantiatable'
+    }
+}
+
+dependencies {
+    api 'com.android.support:multidex:1.0.3'
+    implementation project(':bVNC')
+    // Pomoc Rolas launcher uses ConnectionBean, whose supertypes live in these modules
+    implementation project(':remoteClientLib')
+    implementation project(path: ':common')
+    implementation project(':pubkeyGenerator')
+}

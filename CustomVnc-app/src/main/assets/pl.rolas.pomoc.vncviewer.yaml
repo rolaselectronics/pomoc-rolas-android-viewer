@@ -1,0 +1,7 @@
+mainConfiguration:
+  visibility:
+    connectionTypeLabel: 8
+  title:
+    default: "Pomoc Rolas Viewer"
+  subtitle:
+    default: "Rolas Electronics"
