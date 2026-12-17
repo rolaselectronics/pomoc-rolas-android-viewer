@@ -50,11 +50,20 @@ public class PomocViewerActivity extends Activity {
 
         mId.setText(getSharedPreferences(PREFS, MODE_PRIVATE).getString(PREF_LAST_ID, ""));
         mId.setSelection(mId.getText().length());
+        // Enter = Połącz: on-screen keyboard (Go/Done) and hardware keyboard (Enter, numpad Enter)
         mId.setOnEditorActionListener((v, actionId, event) -> {
-            if (actionId == EditorInfo.IME_ACTION_GO
-                    || (event != null && event.getKeyCode() == KeyEvent.KEYCODE_ENTER)) {
+            if (actionId == EditorInfo.IME_ACTION_GO || actionId == EditorInfo.IME_ACTION_DONE) {
                 connect();
                 return true;
+            }
+            return false;
+        });
+        mId.setOnKeyListener((v, keyCode, event) -> {
+            if (keyCode == KeyEvent.KEYCODE_ENTER || keyCode == KeyEvent.KEYCODE_NUMPAD_ENTER) {
+                if (event.getAction() == KeyEvent.ACTION_DOWN && event.getRepeatCount() == 0) {
+                    connect();
+                }
+                return true;   // consume both down and up, so it fires exactly once
             }
             return false;
         });
@@ -75,6 +84,10 @@ public class PomocViewerActivity extends Activity {
     }
 
     private void connect() {
+        if (!isConfigured()) {
+            mStatus.setText(R.string.pomoc_viewer_not_configured);
+            return;
+        }
         String id = mId.getText().toString().trim();
         if (!id.matches("\\d{6}")) {
             mStatus.setText(R.string.pomoc_viewer_bad_id);
