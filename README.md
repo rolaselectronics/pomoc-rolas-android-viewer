@@ -20,6 +20,7 @@ APK buduje GitHub Actions (`.github/workflows/build.yml`). Sekrety repozytorium
 
 | Sekret | Opis |
 |---|---|
+| `ROLAS_DOWNLOAD_PASSWORD` | hasło do zaszyfrowanego archiwum z gotowym APK (inne niż hasło dostępu) |
 | `ROLAS_ACCESS_PASSWORD` | hasło VNC = passphrase SecureVNC (to samo co w kliencie Windows) |
 | `ROLAS_REPEATER_HOST` | adres repetera |
 | `ROLAS_REPEATER_VIEWER_PORT` | port repetera dla Viewerów (domyślnie 5901) |
@@ -27,8 +28,9 @@ APK buduje GitHub Actions (`.github/workflows/build.yml`). Sekrety repozytorium
 Opcjonalnie podpis (aktualizacje bez odinstalowania): `ROLAS_KEYSTORE_B64`,
 `ROLAS_KEYSTORE_PASSWORD`, `ROLAS_KEY_ALIAS`, `ROLAS_KEY_PASSWORD`.
 
-Gotowy `Pomoc-Rolas-Viewer-<wersja>.apk` jest w zakładce **Actions** (artefakt),
-a po wypchnięciu taga `v*` także w **Releases**.
+Gotowy, skonfigurowany APK zawiera adres serwera i hasło, dlatego **nigdy nie jest publikowany jawnie**:
+w zakładce **Actions** (sekcja *Artifacts*) jest tylko zaszyfrowane archiwum `.7z` (AES-256).
+Otwiera się je w 7-Zip hasłem z sekretu `ROLAS_DOWNLOAD_PASSWORD`.
 
 ## Licencja
 
