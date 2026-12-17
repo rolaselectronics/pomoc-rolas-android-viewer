@@ -45,6 +45,17 @@ jobs:
 
       - name: Adapt prebuilt modules to current Android Gradle Plugin
         run: |
+          # the prebuilt FreeRDP sources predate some patches the bVNC code relies on
+          # (e.g. 19_freerdp_add_glyph_cache_to_bookmark): apply every patch that applies cleanly
+          cd remoteClientLib/jni/libs/deps/FreeRDP
+          for p in ../../*_freerdp_*.patch; do
+            if patch -p1 -N --dry-run -s < "$p" >/dev/null 2>&1; then
+              patch -p1 -N -s < "$p" && echo "applied $(basename "$p")"
+            else
+              echo "skipped $(basename "$p") (already applied or not applicable)"
+            fi
+          done
+          cd "$GITHUB_WORKSPACE"
           # AGP 9 rejects proguard-android.txt (it contains -dontoptimize)
           grep -rl "proguard-android.txt" --include=*.gradle . | xargs -r sed -i "s/proguard-android.txt/proguard-android-optimize.txt/g"
 
