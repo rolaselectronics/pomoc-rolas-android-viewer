@@ -1,0 +1,88 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/pomoc_background"
+    android:fillViewport="true">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:gravity="center_horizontal"
+        android:orientation="vertical"
+        android:padding="24dp">
+
+        <ImageView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="24dp"
+            android:adjustViewBounds="true"
+            android:contentDescription="@string/pomoc_viewer_title"
+            android:maxWidth="420dp"
+            android:src="@drawable/pomoc_rolas_logo" />
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="32dp"
+            android:text="@string/pomoc_viewer_id_label"
+            android:textColor="@color/pomoc_text_secondary"
+            android:textSize="18sp" />
+
+        <EditText
+            android:id="@+id/pomoc_viewer_id"
+            android:layout_width="260dp"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="8dp"
+            android:backgroundTint="@color/pomoc_accent"
+            android:fontFamily="monospace"
+            android:gravity="center"
+            android:hint="000000"
+            android:imeOptions="actionGo"
+            android:importantForAutofill="no"
+            android:inputType="number"
+            android:maxLength="6"
+            android:textColor="@color/pomoc_accent"
+            android:textColorHint="#3A4448"
+            android:textSize="44sp"
+            android:textStyle="bold" />
+
+        <TextView
+            android:id="@+id/pomoc_viewer_status"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="16dp"
+            android:gravity="center"
+            android:textColor="@color/pomoc_text"
+            android:textSize="15sp" />
+
+        <Button
+            android:id="@+id/pomoc_viewer_connect"
+            android:layout_width="match_parent"
+            android:layout_height="64dp"
+            android:layout_marginTop="16dp"
+            android:backgroundTint="@color/pomoc_accent"
+            android:text="@string/pomoc_viewer_connect"
+            android:textColor="@color/pomoc_background"
+            android:textSize="18sp"
+            android:textStyle="bold" />
+
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="32dp"
+            android:gravity="center"
+            android:text="@string/pomoc_viewer_hint"
+            android:textColor="@color/pomoc_text_secondary"
+            android:textSize="13sp" />
+
+        <Button
+            android:id="@+id/pomoc_viewer_advanced"
+            style="?android:attr/borderlessButtonStyle"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="8dp"
+            android:text="@string/pomoc_viewer_advanced"
+            android:textColor="@color/pomoc_text_secondary" />
+    </LinearLayout>
+</ScrollView>

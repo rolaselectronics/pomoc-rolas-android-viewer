@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="pomoc_background">#0F1214</color>
+    <color name="pomoc_accent">#CDEF32</color>
+    <color name="pomoc_text">#FFFFFF</color>
+    <color name="pomoc_text_secondary">#A9B0B5</color>
+    <string name="pomoc_viewer_title" translatable="false">Pomoc Rolas – Viewer</string>
+    <string name="pomoc_viewer_id_label" translatable="false">Numer ID klienta</string>
+    <string name="pomoc_viewer_connect" translatable="false">Połącz</string>
+    <string name="pomoc_viewer_bad_id" translatable="false">Wpisz 6-cyfrowy numer ID.</string>
+    <string name="pomoc_viewer_not_configured" translatable="false">Ta wersja aplikacji nie ma konfiguracji serwera. Zbuduj ją z sekretami repozytorium.</string>
+    <string name="pomoc_viewer_hint" translatable="false">Łączy przez repeater Rolas z szyfrowaniem SecureVNC. Działa z klientami Pomoc Rolas na Windows i Androidzie.</string>
+    <string name="pomoc_viewer_advanced" translatable="false">Zaawansowane (bVNC)</string>
+</resources>
