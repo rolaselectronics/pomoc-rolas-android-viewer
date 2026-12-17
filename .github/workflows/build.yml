@@ -43,6 +43,11 @@ jobs:
       - name: Prepare project (bVNC custom VNC client)
         run: ./bVNC/prepare_project.sh --skip-build CustomPomocRolasVnc "$ANDROID_HOME"
 
+      - name: Adapt prebuilt modules to current Android Gradle Plugin
+        run: |
+          # AGP 9 rejects proguard-android.txt (it contains -dontoptimize)
+          grep -rl "proguard-android.txt" --include=*.gradle . | xargs -r sed -i "s/proguard-android.txt/proguard-android-optimize.txt/g"
+
       - name: Decode signing key
         env:
           ROLAS_KEYSTORE_B64: ${{ secrets.ROLAS_KEYSTORE_B64 }}
