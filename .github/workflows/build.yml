@@ -42,6 +42,17 @@ jobs:
       - name: Prepare project (bVNC custom VNC client)
         run: ./bVNC/prepare_project.sh --skip-build CustomPomocRolasVnc "$ANDROID_HOME"
 
+      - name: Verify downloaded SQLCipher library
+        run: |
+          aar=common/aars/android-database-sqlcipher-4.5.4.aar
+          url=https://repo1.maven.org/maven2/net/zetetic/android-database-sqlcipher/4.5.4/android-database-sqlcipher-4.5.4.aar
+          for i in 1 2 3; do
+            if unzip -tq "$aar" >/dev/null 2>&1; then echo "SQLCipher aar OK"; exit 0; fi
+            echo "SQLCipher aar damaged - download attempt $i"
+            curl -fsSL --retry 3 -o "$aar" "$url" || true
+          done
+          unzip -tq "$aar"
+
       - name: Adapt prebuilt modules to current Android Gradle Plugin
         run: |
           # the prebuilt FreeRDP sources predate some patches the bVNC code relies on
